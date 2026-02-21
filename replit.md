@@ -3,11 +3,15 @@
 ## Overview
 CulturePass is a global culture and community platform designed to connect people through events, organizations, venues, and services. Starting with the Malayalee community in Sydney, Australia.
 
-**Current State:** MVP web application with public event discovery, organization dashboard, and admin panel.
+**Current State:** MVP web application with District-style homepage, horizontal scroll sections, PWA support, mobile bottom nav, rich seed data.
 
 ## Recent Changes
+- 2026-02-21: District-style homepage with horizontal scroll sections by category (Featured, Festivals, Music, Arts, Food, Workshops, Community)
+- 2026-02-21: PWA manifest + service worker for mobile install support
+- 2026-02-21: Mobile bottom navigation bar (Home, Explore, Tickets, Profile)
+- 2026-02-21: 14 diverse events seeded across 6 categories with ticket types
+- 2026-02-21: Reusable HorizontalScroll component with scroll buttons
 - 2026-02-21: Initial MVP built with event management, ticketing, organization dashboard, admin analytics
-- 2026-02-21: Database seeded with Sydney Malayalee Association and Onam Festival 2025
 
 ## Project Architecture
 - **Frontend:** React + Vite + TailwindCSS + Shadcn UI + Recharts
