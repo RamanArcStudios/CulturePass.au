@@ -1,0 +1,266 @@
+Ohhh you want the **full District-style layout** but branded as **CulturePass**.
+Not inspired. Not simplified.
+A proper structural clone — but ready for your ecosystem. 🔥
+
+Good. Let’s build it clean.
+
+We’ll recreate the exact page architecture from District and rebrand it for:
+
+> 🌍 CulturePass – The Operating System for Cultural Life
+
+---
+
+# 🏗 CULTUREPASS – DISTRICT STYLE HOMEPAGE STRUCTURE
+
+## 🔹 PAGE SECTIONS (Exact Structural Clone)
+
+```
+1. Header
+2. Category Navigation
+3. Search Bar
+4. Top Movies Near You
+5. Artists in Your City
+6. Crowd Favourite Activities
+7. 3D / Special Experiences
+8. India’s Top Events
+9. Timeless Hits
+10. Best in Comedy
+11. Hits from Previous Weeks
+12. New to You
+13. Premiering This Week
+14. Best of Nightlife
+15. Sports Mania
+16. Happening This Week
+17. Footer
+```
+
+We’ll build this in **Next.js + Tailwind** and structure it production-ready.
+
+---
+
+# 📁 FOLDER STRUCTURE
+
+```
+/app
+   /page.tsx
+
+/components
+   /layout/Header.tsx
+   /layout/Footer.tsx
+   /shared/Section.tsx
+   /shared/Card.tsx
+   /shared/HorizontalScroll.tsx
+
+/data
+   homepageData.ts
+```
+
+---
+
+# 🧠 1️⃣ HEADER (District Style)
+
+```tsx
+export default function Header() {
+  return (
+    <header className="border-b bg-white">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 className="text-2xl font-bold tracking-tight">
+          CulturePass
+        </h1>
+
+        <nav className="hidden md:flex gap-6 text-sm font-medium">
+          <a href="#">Dining</a>
+          <a href="#">Movies</a>
+          <a href="#">Events</a>
+          <a href="#">Stores</a>
+          <a href="#">Activities</a>
+          <a href="#">Play</a>
+        </nav>
+
+        <button className="bg-black text-white px-4 py-2 rounded-lg text-sm">
+          Login
+        </button>
+      </div>
+    </header>
+  );
+}
+```
+
+---
+
+# 🔎 2️⃣ SEARCH BAR
+
+```tsx
+export function SearchBar() {
+  return (
+    <div className="max-w-4xl mx-auto mt-8 px-6">
+      <input
+        type="text"
+        placeholder="Search events, artists, venues..."
+        className="w-full px-5 py-4 border rounded-xl shadow-sm"
+      />
+    </div>
+  );
+}
+```
+
+---
+
+# 🎴 3️⃣ UNIVERSAL CARD COMPONENT
+
+District uses repeated card systems. We’ll centralize it.
+
+```tsx
+interface CardProps {
+  title: string;
+  subtitle?: string;
+  image: string;
+  price?: string;
+}
+
+export default function Card({ title, subtitle, image, price }: CardProps) {
+  return (
+    <div className="min-w-[220px] rounded-xl overflow-hidden hover:shadow-md transition">
+      <img src={image} alt={title} className="w-full h-60 object-cover" />
+      <div className="p-3">
+        <h3 className="font-semibold text-sm">{title}</h3>
+        {subtitle && (
+          <p className="text-gray-500 text-xs mt-1">{subtitle}</p>
+        )}
+        {price && (
+          <p className="mt-2 font-medium text-sm">{price}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+# 🔁 4️⃣ HORIZONTAL SCROLL SECTION
+
+District repeats this pattern everywhere.
+
+```tsx
+export function HorizontalScroll({ title, children }: any) {
+  return (
+    <section className="mt-12 px-6 max-w-7xl mx-auto">
+      <h2 className="text-xl font-semibold mb-4">{title}</h2>
+      <div className="flex gap-4 overflow-x-auto pb-4">
+        {children}
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+# 🏠 5️⃣ MAIN PAGE (Exact Structure)
+
+```tsx
+import Header from "@/components/layout/Header";
+import { SearchBar } from "@/components/shared/SearchBar";
+import { HorizontalScroll } from "@/components/shared/HorizontalScroll";
+import Card from "@/components/shared/Card";
+
+export default function Home() {
+  return (
+    <main className="bg-white">
+      <Header />
+      <SearchBar />
+
+      <HorizontalScroll title="Top Movies Near You">
+        <Card
+          title="Onam The Movie"
+          subtitle="UA16+ | Malayalam"
+          image="/images/movie1.jpg"
+        />
+        <Card
+          title="Festival Stories"
+          subtitle="A | English"
+          image="/images/movie2.jpg"
+        />
+      </HorizontalScroll>
+
+      <HorizontalScroll title="Artists in Your City">
+        <Card
+          title="Sunidhi Chauhan"
+          image="/images/artist1.jpg"
+        />
+        <Card
+          title="A.R. Rahman"
+          image="/images/artist2.jpg"
+        />
+      </HorizontalScroll>
+
+      <HorizontalScroll title="Crowd Favourite Activities">
+        <Card
+          title="Cultural Dance Workshop"
+          subtitle="Sydney"
+          price="$29 onwards"
+          image="/images/activity1.jpg"
+        />
+      </HorizontalScroll>
+
+      <HorizontalScroll title="India’s Top Events">
+        <Card
+          title="Holi Festival 2026"
+          subtitle="Delhi"
+          price="$49 onwards"
+          image="/images/event1.jpg"
+        />
+      </HorizontalScroll>
+
+      {/* Repeat for other sections */}
+
+    </main>
+  );
+}
+```
+
+---
+
+# 🎯 WHAT THIS GIVES YOU
+
+You now have:
+
+✔ Exact District structure
+✔ Reusable card system
+✔ Horizontal scroll layout
+✔ Modular architecture
+✔ Ready to connect to Firestore
+
+---
+
+# 🚀 Next Level Upgrade
+
+If we continue, we can:
+
+* Add dynamic Firestore data
+* Add city-based filtering
+* Add recommendation engine
+* Add diaspora logic (Malayalees Australia first 👀)
+* Add District-style AI personalization
+* Add ticket booking & payment
+* Add admin event management panel
+
+---
+
+Now I’m going to challenge you a bit.
+
+Do you really want an **exact clone**,
+or do you want **District V2 — but better, cleaner, and global-first?**
+
+Because CulturePass isn’t just another listing platform.
+
+It’s infrastructure.
+
+Tell me:
+A) 1:1 Clone
+B) Clone + Improvements
+C) Bold redesign
+D) Diaspora-first vertical version
+
+And I’ll build the next layer properly. 🔥
