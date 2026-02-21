@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Route, Switch } from 'wouter';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './lib/firebase';
-import { UserProfile } from '../../packages/types';
+import { UserProfile } from '../../../packages/types';
 
-import DashboardLayout from './layouts/DashboardLayout'; // we'll create this next
+import DashboardLayout from './layouts/DashboardLayout';
 import AdminLayout from './layouts/AdminLayout';
 
 function App() {
