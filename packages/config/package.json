@@ -1,0 +1,8 @@
+{
+  "name": "@culturepass/config",
+  "version": "1.0.0",
+  "main": "./src/firebase.ts",
+  "types": "./src/firebase.ts",
+  "type": "module",
+  "private": true
+}
