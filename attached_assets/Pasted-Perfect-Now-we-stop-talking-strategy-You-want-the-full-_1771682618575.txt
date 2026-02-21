@@ -1,0 +1,543 @@
+Perfect.
+Now we stop talking strategy.
+You want the full technical app framework to build CulturePass on Replit.
+This will be:
+• Production-ready structure\
+• Scalable to multi-city\
+• Clean separation of User App + Org Dashboard + Admin\
+• Firebase + Stripe + Maps ready\
+• Built to ship fast
+We will design this like a CTO.
+🏗 OVERALL ARCHITECTURE
+You are building 3 layers:
+
+1. 📱 Mobile App (Expo / React Native)
+
+2. 🖥 Organization Dashboard (Next.js Web)
+
+3. 🛡 Admin Dashboard (Next.js Web - same codebase, role-based)
+
+Backend:
+• Firebase (Auth + Firestore + Storage)\
+• Stripe (Payments + Connect later)\
+• Google Maps API\
+• Cloud Functions (commission logic + QR validation)
+Hosted on:
+• Replit (monorepo)\
+• Firebase hosting (production)
+📁 REPLIT PROJECT STRUCTURE (MONOREPO)
+
+```
+culturepass/
+│
+├── apps/
+│   ├── mobile/               → Expo React Native app
+│   ├── web/                  → Next.js (Org + Admin)
+│
+├── packages/
+│   ├── ui/                   → Shared UI components
+│   ├── types/                → Shared TypeScript types
+│   ├── config/               → Firebase + Stripe config
+│
+├── functions/                → Firebase Cloud Functions
+│
+├── .env
+├── package.json
+```
+
+This keeps everything clean and scalable.
+📱 MOBILE APP STACK (apps/mobile)
+Tech:
+• Expo SDK 54\
+• React Native\
+• TypeScript\
+• React Navigation\
+• React Native Maps\
+• Firebase SDK\
+• Stripe React Native
+Mobile App Folder Structure
+
+```
+mobile/
+│
+├── app/
+│   ├── (tabs)/
+│   │   ├── home.tsx
+│   │   ├── calendar.tsx
+│   │   ├── map.tsx
+│   │   ├── services.tsx
+│   │   ├── profile.tsx
+│
+├── components/
+│   ├── EventCard.tsx
+│   ├── BusinessCard.tsx
+│   ├── MapPin.tsx
+│
+├── screens/
+│   ├── EventDetails.tsx
+│   ├── Checkout.tsx
+│
+├── lib/
+│   ├── firebase.ts
+│   ├── stripe.ts
+│   ├── geo.ts
+```
+
+🖥 WEB DASHBOARD STACK (apps/web)
+Tech:
+• Next.js 14 (App Router)\
+• TypeScript\
+• TailwindCSS\
+• Firebase Admin SDK\
+• Stripe SDK\
+• Recharts (analytics)
+Web Folder Structure
+
+```
+web/
+│
+├── app/
+│   ├── dashboard/
+│   │   ├── page.tsx
+│   │   ├── events/
+│   │   ├── tickets/
+│   │   ├── services/
+│   │
+│   ├── admin/
+│   │   ├── page.tsx
+│   │   ├── analytics/
+│   │   ├── users/
+│   │   ├── payments/
+│
+├── components/
+│   ├── Sidebar.tsx
+│   ├── StatCard.tsx
+│   ├── Chart.tsx
+```
+
+Role-based routing:
+
+```
+if role === "admin"
+if role === "organization"
+```
+
+Single codebase. Cleaner.
+🔥 FIREBASE DATA MODEL (DESIGNED FOR ALL 3 PHASES)
+Collections:
+
+```
+users
+organizations
+events
+tickets
+venues
+businesses
+serviceRequests
+serviceQuotes
+payments
+cities
+categories
+```
+
+EVENTS STRUCTURE
+
+```
+events {
+  id
+  title
+  description
+  cityId
+  venueId
+  organizerId
+  category
+  startDate
+  endDate
+  lat
+  lng
+  ticketTypes[]
+  isFeatured
+  status (pending/approved)
+}
+```
+
+BUSINESSES STRUCTURE
+
+```
+businesses {
+  id
+  name
+  category
+  services[]
+  cityId
+  lat
+  lng
+  serviceRadius
+  subscriptionTier
+  isFeatured
+}
+```
+
+SERVICE REQUEST FLOW
+
+```
+serviceRequests {
+  id
+  eventId
+  organizerId
+  categoryNeeded
+  status
+}
+
+serviceQuotes {
+  id
+  requestId
+  businessId
+  price
+  status
+}
+```
+
+💳 STRIPE INTEGRATION PLAN
+Phase 1:\
+Direct Stripe account (platform receives full payment)
+Phase 2:\
+Add commission logic via Cloud Functions
+Flow:
+
+1. User pays
+
+2. Stripe webhook fires
+
+3. Cloud Function:
+
+   * Calculates commission
+
+   * Stores payment record
+
+   * Updates ticket status
+
+   * Generates QR
+
+🧾 QR SYSTEM
+When ticket created:
+• Generate unique ticketId\
+• Store hash\
+• Generate QR with encoded token
+Check-in flow:
+• Scan QR\
+• Validate via Cloud Function\
+• Mark ticket used\
+• Prevent double entry
+🗺 MAP SETUP
+Use:
+react-native-maps\
+Geohashing for radius query
+Index fields:
+lat\
+lng\
+cityId
+Filter by:
+distance\
+date\
+category
+🛡 ADMIN PANEL FEATURES
+Admin sees:
+• Total ticket sales\
+• Commission earned\
+• Monthly revenue\
+• Active organizations\
+• Featured events\
+• Business subscriptions
+Recharts dashboard with:
+Revenue chart\
+Event growth chart\
+Top events\
+Top services
+🎨 DESIGN SYSTEM
+Keep it minimal.
+Influence:
+Dieter Rams
+Rules:
+• White background\
+• Black typography\
+• 8px spacing system\
+• Soft shadows\
+• No heavy gradients\
+• Strong grid alignment
+This builds trust.
+🚀 DEPLOYMENT FLOW (FROM REPLIT)
+Development:\
+Replit workspace
+Production:\
+• Firebase hosting (web)\
+• Expo EAS build (mobile)\
+• Cloud Functions deploy
+CI/CD:\
+Replit auto-deploy webhook → Firebase
+📈 SCALE PLAN (MULTI CITY READY)
+Cities Collection:
+
+```
+cities {
+  id
+  name
+  country
+  isActive
+}
+```
+
+All queries filtered by cityId.
+Start with:
+🇦🇺 Sydney
+Later add:
+Melbourne\
+Brisbane\
+Dubai\
+Toronto
+No structural change required.
+🧠 REALISTIC BUILD TIMELINE
+If working solo:
+Weeks 1–2 → Core mobile app\
+Weeks 3–4 → Org dashboard\
+Weeks 5–6 → Ticketing stable\
+Weeks 7–8 → Business + Services\
+Weeks 9–10 → Admin analytics\
+Weeks 11–12 → Polish + Launch
+If 2 devs → Cut time by 40%.
+⚠️ IMPORTANT FOUNDER ADVICE
+Do NOT over-automate early.
+First 3 months:
+Manually approve events\
+Manually onboard businesses\
+Manually monitor payments
+Control quality.
+Now final strategic question:
+Do you want to:
+A) Launch Web dashboard first, then mobile\
+B) Launch Mobile first, then dashboard\
+C) Soft launch both together
+Choose wisely. Good.
+Launching both together is the correct move — if we structure it tightly.
+You’re not launching features.
+You’re launching:
+CulturePass v1 – The Official Digital Platform for Malayalee Events in Sydney.
+City Focus:
+🇦🇺 Sydney
+Now let’s lock a real execution blueprint.
+🎯 LAUNCH STRATEGY: MOBILE + DASHBOARD TOGETHER
+You will launch:
+
+1. 📱 Public Mobile App
+
+2. 🖥 Organization Web Dashboard
+
+3. 🛡 Hidden Admin Panel (internal use)
+
+But not everything fully polished.
+We define:
+
+* What must be READY
+
+* What can be BASIC
+
+* What can wait
+
+✅ MUST BE READY AT LAUNCH
+📱 MOBILE APP (Public)
+Core features only:
+
+* Event list
+
+* Calendar view
+
+* Map view
+
+* Event details
+
+* Ticket purchase
+
+* QR code ticket
+
+* Share event
+
+* Add to calendar
+
+* Basic business directory (read-only)
+
+No service marketplace yet.
+🖥 ORGANIZATION DASHBOARD (Live at Launch)
+Organizers must be able to:
+
+* Create event
+
+* Edit event
+
+* Upload banner
+
+* Set ticket types
+
+* View ticket sales
+
+* Download attendee list
+
+* Use QR check-in
+
+* See revenue summary
+
+That’s it.
+Keep it simple.
+🛡 ADMIN PANEL (Private)
+You must be able to:
+
+* Approve events
+
+* Approve businesses
+
+* Feature events
+
+* Adjust commission %
+
+* View ticket revenue
+
+* View user list
+
+Basic analytics only.
+🏗 FINAL TECH STACK FOR SIMULTANEOUS LAUNCH
+Mobile:\
+Expo + Firebase + Stripe + Maps
+Web:\
+Next.js + Firebase Admin SDK + Stripe
+Backend:\
+Firestore + Cloud Functions
+Single Firebase project.
+Single Stripe account.
+🔐 ROLE SYSTEM (CRITICAL)
+User roles in Firestore:
+
+```json
+role: "user"
+role: "organization"
+role: "admin"
+```
+
+Web routing:
+
+* /dashboard → organization only
+
+* /admin → admin only
+
+Mobile app:
+
+* Regular users only (no organizer creation from mobile at v1)
+
+Keep separation clean.
+🚀 30-DAY LAUNCH EXECUTION PLAN
+WEEK 1
+
+* Finalize Firestore schema
+
+* Setup Stripe
+
+* Build event CRUD
+
+* Implement map with static pins
+
+WEEK 2
+
+* Ticket purchase flow
+
+* QR generation
+
+* Basic dashboard UI
+
+WEEK 3
+
+* Connect dashboard to real data
+
+* Implement commission logic
+
+* Seed 20 real events
+
+* Seed 15 venues
+
+WEEK 4
+
+* Onboard 2–3 real associations
+
+* Do live test event
+
+* Fix real-world bugs
+
+* Prepare soft launch
+
+🎯 SOFT LAUNCH STRATEGY
+Before public marketing:
+
+1. Onboard 2 associations manually
+
+2. List 30 events manually
+
+3. Add 20 businesses manually
+
+4. Test QR at one real event
+
+You don’t launch empty.
+You launch with density.
+🧠 LAUNCH POSITIONING
+Not:
+“We built an app.”
+Say:
+“CulturePass is now live as the official digital platform for Malayalee events in Sydney.”
+Authority language matters.
+📈 FIRST 60 DAYS GOAL AFTER LAUNCH
+
+* 5 associations onboarded
+
+* 10 ticketed events
+
+* 1,000+ app downloads
+
+* 20 premium businesses
+
+* First $3K revenue month
+
+That validates model.
+⚠️ IMPORTANT: LAUNCH SCOPE DISCIPLINE
+Do NOT include at launch:
+
+* Full service marketplace automation
+
+* Advanced analytics
+
+* Subscription automation
+
+* Multi-city support
+
+Keep architecture ready — but don’t expose complexity.
+🧱 LAUNCH CHECKLIST
+Before going public:
+☐ Stripe live mode tested\
+☐ Webhook working\
+☐ Commission calculation correct\
+☐ QR double-scan prevention working\
+☐ Map filtering stable\
+☐ Organizer dashboard stable\
+☐ Admin approval flow working\
+☐ Privacy policy + terms live\
+☐ Support email setup
+🔥 Founder Execution Reality
+Since you’re launching both:
+You must personally:
+
+* Train organizers how to use dashboard
+
+* Attend first 2 events using QR system
+
+* Fix issues live
+
+* Be reachable
+
+High-touch phase.
+Now critical execution question:
+Are you building this alone technically — or do you have at least one developer helping you?
