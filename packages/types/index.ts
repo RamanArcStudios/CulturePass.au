@@ -1,6 +1,6 @@
-export type CityId = 'sydney';
+export type CityId = "sydney";
 
-export type UserRole = 'user' | 'organization' | 'admin';
+export type UserRole = "user" | "organization" | "admin";
 
 export interface Event {
   id: string;
@@ -8,8 +8,8 @@ export interface Event {
   description: string;
   cityId: CityId;
   organizerId: string;
-  category: 'malayalee' | 'kerala-festival' | 'onam' | 'vishu' | 'cultural' | 'community';
-  startDate: string; // ISO 8601
+  category: "malayalee" | "onam" | "vishu" | "kerala-festival" | "community";
+  startDate: string;
   endDate: string;
   venue: string;
   lat: number;
@@ -20,7 +20,7 @@ export interface Event {
     quantity: number;
     sold: number;
   }>;
-  status: 'pending' | 'approved' | 'live' | 'past';
+  status: "pending" | "approved" | "live" | "past";
   imageUrl: string;
   isFeatured: boolean;
   createdAt: string;
@@ -29,29 +29,15 @@ export interface Event {
 export interface Organization {
   id: string;
   name: string;
-  role: 'organization';
+  role: "organization";
   cityId: CityId;
   contactEmail: string;
-  contactPhone: string;
   approved: boolean;
-  logoUrl?: string;
 }
 
-export interface Ticket {
-  id: string;
-  eventId: string;
-  userId: string;
-  type: string;
-  price: number;
-  qrToken: string;
-  used: boolean;
-  purchasedAt: string;
-}
-
-export interface User {
+export interface UserProfile {
   uid: string;
   role: UserRole;
   email: string;
   displayName?: string;
-  cityId?: CityId;
 }
